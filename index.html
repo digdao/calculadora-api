@@ -33,11 +33,10 @@
     <script>
             async function calcular() {
                 const n1 = parseFloat(document.getElementById('n1').value);
-                const n2 = parseFloat(document.getElementById('n2').value) || 0; // Se n2 estiver vazio, usa 0
+                const n2 = parseFloat(document.getElementById('n2').value) || 0;
                 const op = document.getElementById('operacao').value;
                 const campoResultado = document.getElementById('resultado');
 
-                // Limpa o resultado anterior
                 campoResultado.innerText = "Calculando...";
 
                 try {
@@ -50,12 +49,10 @@
                     const data = await response.json();
 
                     if (response.ok) {
-                        // O SEGREDO: Usar data.resultado para pegar o número, não o objeto todo
                         campoResultado.innerText = data.resultado;
                         campoResultado.style.color = "blue";
                     } else {
-                        // Se der erro (ex: 400), mostramos a mensagem de erro da API
-                        // Usamos data.detail porque o FastAPI envia erros nessa chave
+
                         campoResultado.innerText = "Erro: " + (data.detail || "Erro desconhecido");
                         campoResultado.style.color = "red";
                     }
@@ -68,9 +65,9 @@
                 document.getElementById('operacao').addEventListener('change', function() {
             const n2 = document.getElementById('n2');
             if (this.value === 'raiz') {
-                n2.style.display = 'none'; // Esconde o segundo campo
+                n2.style.display = 'none';
             } else {
-                n2.style.display = 'block'; // Mostra para as outras operações
+                n2.style.display = 'block';
             }
         });
     </script>
